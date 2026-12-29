@@ -1,0 +1,366 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "chaoxing-barch 后端接口",
+    "version": "0.0.1",
+    "description": "配置管理与容器管理占位接口。接口仅接收参数，成功时返回对应中文接口名，不包含业务逻辑。分页和搜索参数暂不执行实际筛选。"
+  },
+  "servers": [
+    { "url": "http://localhost:8080", "description": "本地开发服务，可按实际部署地址修改" }
+  ],
+  "tags": [
+    { "name": "配置管理", "description": "基础模版和配置管理" },
+    { "name": "容器管理", "description": "容器创建、删除、重启和列表" }
+  ],
+  "paths": {
+    "/api/base-templates": {
+      "post": {
+        "tags": ["配置管理"],
+        "summary": "创建基础模版配置",
+        "operationId": "createBaseTemplate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "file"],
+                "properties": {
+                  "name": { "type": "string", "description": "模版名" },
+                  "file": { "type": "string", "format": "binary", "description": "基础模版文件" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "创建基础模版配置"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/base-templates/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/Id" }],
+      "delete": {
+        "tags": ["配置管理"],
+        "summary": "删除基础模版",
+        "operationId": "deleteBaseTemplate",
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "删除基础模版"
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["配置管理"],
+        "summary": "修改基础模版",
+        "operationId": "updateBaseTemplate",
+        "description": "使用 multipart/form-data 提交，模版名和文件均可选。",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "模版名" },
+                  "file": { "type": "string", "format": "binary", "description": "基础模版文件" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "修改基础模版"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations": {
+      "post": {
+        "tags": ["配置管理"],
+        "summary": "创建配置",
+        "operationId": "createConfiguration",
+        "description": "使用 application/x-www-form-urlencoded 表单提交参数。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "templateId", "account", "password"],
+                "properties": {
+                  "name": { "type": "string", "description": "配置名" },
+                  "templateId": { "type": "integer", "format": "int64", "description": "基础模版 ID" },
+                  "account": { "type": "string", "description": "账号" },
+                  "password": { "type": "string", "format": "password", "description": "密码" },
+                  "remark": { "type": "string", "description": "配置备注" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "创建配置"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["配置管理"],
+        "summary": "获取配置列表",
+        "operationId": "listConfigurations",
+        "parameters": [
+          { "$ref": "#/components/parameters/Start" },
+          { "$ref": "#/components/parameters/End" },
+          { "$ref": "#/components/parameters/Page" }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "获取配置列表"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/Id" }],
+      "delete": {
+        "tags": ["配置管理"],
+        "summary": "删除配置",
+        "operationId": "deleteConfiguration",
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "删除配置"
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["配置管理"],
+        "summary": "修改配置",
+        "operationId": "updateConfiguration",
+        "description": "使用 application/x-www-form-urlencoded 表单提交，全部表单字段均可选。",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "配置名" },
+                  "remark": { "type": "string", "description": "配置备注" },
+                  "templateId": { "type": "integer", "format": "int64", "description": "基础模版 ID" },
+                  "account": { "type": "string", "description": "账号" },
+                  "password": { "type": "string", "format": "password", "description": "密码" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "修改配置"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/configurations/search": {
+      "get": {
+        "tags": ["配置管理"],
+        "summary": "搜索配置",
+        "operationId": "searchConfigurations",
+        "parameters": [
+          { "name": "name", "in": "query", "required": false, "description": "配置名子项", "schema": { "type": "string" } },
+          { "name": "account", "in": "query", "required": false, "description": "账号子项", "schema": { "type": "string" } },
+          { "name": "templateId", "in": "query", "required": false, "description": "基础模版 ID", "schema": { "type": "integer", "format": "int64" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "搜索配置"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/containers": {
+      "post": {
+        "tags": ["容器管理"],
+        "summary": "创建容器",
+        "operationId": "createContainer",
+        "description": "使用 application/x-www-form-urlencoded 表单提交参数。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "configurationId"],
+                "properties": {
+                  "name": { "type": "string", "description": "容器名" },
+                  "configurationId": { "type": "integer", "format": "int64", "description": "配置 ID" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "创建容器"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["容器管理"],
+        "summary": "获取容器列表",
+        "operationId": "listContainers",
+        "parameters": [
+          { "$ref": "#/components/parameters/Start" },
+          { "$ref": "#/components/parameters/End" },
+          { "$ref": "#/components/parameters/Page" }
+        ],
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "获取容器列表"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/containers/{identifier}": {
+      "parameters": [{ "$ref": "#/components/parameters/ContainerIdentifier" }],
+      "delete": {
+        "tags": ["容器管理"],
+        "summary": "删除容器",
+        "operationId": "deleteContainer",
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "删除容器"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/containers/{identifier}/restart": {
+      "parameters": [{ "$ref": "#/components/parameters/ContainerIdentifier" }],
+      "post": {
+        "tags": ["容器管理"],
+        "summary": "重启容器",
+        "operationId": "restartContainer",
+        "responses": {
+          "200": {
+            "description": "返回接口名",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" },
+                "example": "重启容器"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "基础模版 ID 或配置 ID，具体含义取决于接口路径",
+        "schema": { "type": "integer", "format": "int64" }
+      },
+      "ContainerIdentifier": {
+        "name": "identifier",
+        "in": "path",
+        "required": true,
+        "description": "容器名或容器 ID",
+        "schema": { "type": "string" }
+      },
+      "Start": {
+        "name": "start",
+        "in": "query",
+        "required": true,
+        "description": "开始项",
+        "schema": { "type": "integer", "format": "int32" }
+      },
+      "End": {
+        "name": "end",
+        "in": "query",
+        "required": true,
+        "description": "结束项",
+        "schema": { "type": "integer", "format": "int32" }
+      },
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "required": true,
+        "description": "页码",
+        "schema": { "type": "integer", "format": "int32" }
+      }
+    }
+  }
+}
