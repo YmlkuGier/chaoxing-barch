@@ -5,6 +5,8 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+
 @RestController
 @RequestMapping(value = "/api/base-templates", produces = "text/plain;charset=UTF-8")
 public class BaseTemplateController {
@@ -13,6 +15,11 @@ public class BaseTemplateController {
 
     public BaseTemplateController(BaseTemplateService baseTemplateService) {
         this.baseTemplateService = baseTemplateService;
+    }
+
+    @GetMapping("/default")
+    public String getDefaultBaseTemplate() throws IOException {
+        return baseTemplateService.getDefaultBaseTemplate();
     }
 
     @GetMapping("/{id}")

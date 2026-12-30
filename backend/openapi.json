@@ -3,7 +3,7 @@
   "info": {
     "title": "chaoxing-barch 后端接口",
     "version": "0.0.1",
-    "description": "配置管理与容器管理占位接口。接口仅接收参数，成功时返回对应中文接口名，不包含业务逻辑。分页和搜索参数暂不执行实际筛选。"
+    "description": "配置管理与容器管理接口。获取默认配置模版接口返回内置 config_template.ini 内容，其余接口暂为占位实现，成功时返回对应中文接口名。分页和搜索参数暂不执行实际筛选。"
   },
   "servers": [
     { "url": "http://localhost:8080", "description": "本地开发服务，可按实际部署地址修改" }
@@ -42,6 +42,27 @@
                 "example": "创建基础模版配置"
               }
             }
+          }
+        }
+      }
+    },
+    "/api/base-templates/default": {
+      "get": {
+        "tags": ["配置管理"],
+        "summary": "获取默认配置模版",
+        "operationId": "getDefaultBaseTemplate",
+        "description": "读取应用内置的 config_template.ini，以 UTF-8 纯文本返回完整内容。",
+        "responses": {
+          "200": {
+            "description": "默认配置模版内容",
+            "content": {
+              "text/plain;charset=UTF-8": {
+                "schema": { "type": "string" }
+              }
+            }
+          },
+          "500": {
+            "description": "默认配置模版读取失败"
           }
         }
       }
