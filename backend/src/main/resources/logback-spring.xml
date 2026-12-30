@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <conversionRule conversionWord="customHighlight"
+                    class="com.ymlku.backend.config.CustomHighlightingConverter"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%white(%d{yyyy-MM-dd HH:mm:ss.SSS}) %customHighlight(%-5level) [%thread] %cyan([%X{traceId}]) %magenta(%logger{36}) - %customHighlight(%msg%n)</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
