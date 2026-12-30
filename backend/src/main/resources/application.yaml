@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: backend
+
+app:
+  config-dir: ${CONFIG_DIR:./config}
