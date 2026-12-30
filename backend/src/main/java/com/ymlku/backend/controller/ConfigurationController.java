@@ -1,5 +1,6 @@
 package com.ymlku.backend.controller;
 
+import com.ymlku.backend.service.ConfigurationService;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -13,18 +14,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/api/configurations", produces = "text/plain;charset=UTF-8")
 public class ConfigurationController {
 
+    private final ConfigurationService configurationService;
+
+    public ConfigurationController(ConfigurationService configurationService) {
+        this.configurationService = configurationService;
+    }
+
     @PostMapping
     public String createConfiguration(@RequestParam("name") String name,
                                       @RequestParam("templateId") Long templateId,
                                       @RequestParam("account") String account,
                                       @RequestParam("password") String password,
                                       @RequestParam(value = "remark", required = false) String remark) {
-        return "创建配置";
+        return configurationService.createConfiguration(name, templateId, account, password, remark);
     }
 
     @DeleteMapping("/{id}")
     public String deleteConfiguration(@PathVariable("id") Long id) {
-        return "删除配置";
+        return configurationService.deleteConfiguration(id);
     }
 
     @PatchMapping("/{id}")
@@ -34,20 +41,20 @@ public class ConfigurationController {
                                       @RequestParam(value = "templateId", required = false) Long templateId,
                                       @RequestParam(value = "account", required = false) String account,
                                       @RequestParam(value = "password", required = false) String password) {
-        return "修改配置";
+        return configurationService.updateConfiguration(id, name, remark, templateId, account, password);
     }
 
     @GetMapping
     public String listConfigurations(@RequestParam("start") Integer start,
                                      @RequestParam("end") Integer end,
                                      @RequestParam("page") Integer page) {
-        return "获取配置列表";
+        return configurationService.listConfigurations(start, end, page);
     }
 
     @GetMapping("/search")
     public String searchConfigurations(@RequestParam(value = "name", required = false) String name,
                                        @RequestParam(value = "account", required = false) String account,
                                        @RequestParam(value = "templateId", required = false) Long templateId) {
-        return "搜索配置";
+        return configurationService.searchConfigurations(name, account, templateId);
     }
 }
